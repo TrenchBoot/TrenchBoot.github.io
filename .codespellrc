@@ -1,4 +1,4 @@
 [codespell]
 exclude-file = .codespellx
-ignore-words-list = FPT,FTP,fpt,ftp,hsi
+ignore-words-list = FPT,FTP,fpt,ftp,hsi,statics
 skip=*.svg,*.json
