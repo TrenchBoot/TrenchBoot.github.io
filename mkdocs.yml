@@ -55,6 +55,7 @@ nav:
           - blueprints/AMD_coreboot_DRTM_payload.md
           - blueprints/DRTM_On_ARM.md
           - blueprints/Qualcomm_DRTM.md
+          - blueprints/NVIDIA_Linux_DRTM.md
       - References:
           - references/README.md
           # TODO: make these open in new tab.
