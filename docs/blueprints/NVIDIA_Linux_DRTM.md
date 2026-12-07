@@ -395,7 +395,7 @@ discussion after the presentation.
 
 Paraphrasing replies on the subject of what lands first:
 
-- Mark ([1](https://youtu.be/OPRciCSsdS4?t=31550),
+- An audience member ([1](https://youtu.be/OPRciCSsdS4?t=31550),
   [2](https://youtu.be/OPRciCSsdS4?t=31648)): TPM refactor patches have to
   land first, because it's a blocker for the rest of x86.
 - Jason Gunthorpe ([1](https://youtu.be/OPRciCSsdS4?t=31627),
