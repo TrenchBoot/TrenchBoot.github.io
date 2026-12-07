@@ -204,17 +204,20 @@ include/linux/iommu.h                           |   17 ++
 
 ---
 
-As mentioned above, there is a second set of ARM DRTM patches from NVIDIA
-([LWN][lwn], [v2][v2], [GitHub][gh]).  They don't look much related to the ones
-reviewed here, are written by a different person, and do things differently
-(e.g., attempt to make compressed EFI image work).  As of now, BMSAI is the more
-complete implementation, which also shows what's missing from the second set of
-patches.
+NVIDIA also has a second, independent set of Arm DRTM patches by Jason
+Gunthorpe, posted upstream ([LWN][lwn], [v2][v2], [GitHub][gh]).  This page was
+originally written against v2; [v3][v3] was posted afterwards, on 2026-11-20.
+The rest of this paragraph reflects v3.  It supports compressed EFI images and
+is marked experimental.  Its cover letter argues that Arm DRTM should launch
+directly from the EFI stub rather than through GRUB, as TrenchBoot does on x86.
+As of 2026-12-07, it covers less than BMSAI (no command-line, ACPI or initrd
+measurement yet).
 
 [branch]: https://github.com/NVIDIA/NV-Kernels/commits/BMSAI-7.0/
 [range]: https://github.com/NVIDIA/NV-Kernels/compare/837b23f044def834f8a960451844925862f6788e...14816c792439188879218fe3faaa80e7d26e0a64
 [lwn]: https://lwn.net/Articles/1096800/
 [v2]: https://www.mail-archive.com/linux-doc@vger.kernel.org/msg49395.html
+[v3]: https://www.mail-archive.com/linux-integrity@vger.kernel.org/msg06924.html
 [gh]: https://github.com/jgunthorpe/linux/commits/arm64_drtm
 
 ## DRTM operation
