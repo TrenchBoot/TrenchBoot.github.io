@@ -286,10 +286,13 @@ none are extended by these patches.  Instead, as Linux takes measurements of the
 data, it sends digests to FIRME.  Then it appends those measurements to an event
 log in TCG2 format and publishes the log to user-space via `securityfs`.
 That may work for taking a look at measurements, but won't allow reproducing
-the state of PCRs, since most measurements haven't reached the TPM.
+the state of PCRs, since the kernel's measurements never reach the TPM.
 
-Upstream [TF-A][tf-a] provides no fTPM, and its DRTM implementation logs
-measurements to the console.
+As of v2.16.0, upstream [TF-A][tf-a] provides no fTPM, its DRTM implementation
+never extends TPM PCRs (it only records measurements in an event log passed to
+the DLME), and CLOSE_LOCALITY is unsupported.  So with upstream TF-A, neither
+firmware nor kernel measurements reach a TPM; whether NVIDIA's firmware differs
+is unknown.
 
 [den0149]: https://support.arm.com/documentation/den0149/latest/
 [tf-a]: https://github.com/ARM-software/arm-trusted-firmware/
@@ -362,7 +365,9 @@ been observed at this moment.  Keep in mind that things may change.
 Footnotes:
 
 1. This is optional (configured at build time).  Additionally, the kernel only
-   sends FIRME the measurements it took itself.
+   sends FIRME the measurements it took itself.  Without
+   `CONFIG_ARM64_SECURE_LAUNCH_FIRME`, the kernel's measurements exist only in
+   the event log.
 
 ## References
 
