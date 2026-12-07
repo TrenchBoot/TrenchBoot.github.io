@@ -1,10 +1,11 @@
 # ARM DRTM for Linux by NVIDIA
 
-This page provides an overview of the first known implementation of [ARM DEN0113
-("DRTM Architecture for Arm")][den0113] in the context of TrenchBoot and its
-applicability on ARM.  Even though the first implementation is quite recent, it
-no longer looks like the only one.  See below for links to the second set of
-patches (also from NVIDIA), but with a smaller scope as of now.
+This page provides an overview of the first public Linux-side implementation of
+[ARM DEN0113 ("DRTM Architecture for Arm")][den0113] in the context of
+TrenchBoot and its applicability on ARM.  Even though the first implementation
+is quite recent, it no longer looks like the only one.  See below for links to
+the second set of patches (also from NVIDIA), but with a smaller scope as of
+now.
 
 See [DRTM on ARM][arm-drtm] for a more generic discussion on the topic and
 [Qualcomm DRTM][qualcomm-drtm] for a look at an earlier proprietary
