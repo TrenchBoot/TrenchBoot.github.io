@@ -19,8 +19,15 @@ implementation of DRTM on ARM.
 
 The specific changes discussed here come from the [BMSAI-7.0 branch of
 NV-Kernels][branch], which is NVIDIA's downstream Linux kernel.
-As of this writing, the branch consists of 88 commits in [this range of
-revisions][range].
+As of 2026-09-30 (unchanged as of 2026-12-07), the branch consists of 88
+commits in [this range of revisions][range].
+
+BMSAI appears to stand for "Bare Metal Secure AI", a mode named in the release
+notes of NVIDIA's [gpu-admin-tools][gpu-admin-tools].  The `SAUCE:` prefix in
+commit subjects follows the Ubuntu kernel convention for patches carried out of
+tree, i.e., not (yet) accepted upstream.
+
+[gpu-admin-tools]: https://github.com/NVIDIA/gpu-admin-tools/releases
 
 For completeness, and in case BMSAI changes are updated or stop
 being available in this form, here is the `git log` of the patches (the hashes
