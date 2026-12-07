@@ -1,15 +1,15 @@
-# ARM DRTM for Linux by NVIDIA
+# Arm DRTM for Linux by NVIDIA
 
 This page provides an overview of the first public Linux-side implementation of
-[ARM DEN0113 ("DRTM Architecture for Arm")][den0113] in the context of
-TrenchBoot and its applicability on ARM.  Even though the first implementation
+[Arm DEN0113 ("DRTM Architecture for Arm")][den0113] in the context of
+TrenchBoot and its applicability on Arm.  Even though the first implementation
 is quite recent, it no longer looks like the only one.  See below for links to
 the second set of patches (also from NVIDIA), but with a smaller scope as of
 now.
 
-See [DRTM on ARM][arm-drtm] for a more generic discussion on the topic and
+See [DRTM on Arm][arm-drtm] for a more generic discussion on the topic and
 [Qualcomm DRTM][qualcomm-drtm] for a look at an earlier proprietary
-implementation of DRTM on ARM.
+implementation of DRTM on Arm.
 
 [den0113]: https://developer.arm.com/documentation/den0113/f
 [arm-drtm]: ./DRTM_On_ARM.md
@@ -239,7 +239,7 @@ into Linux-based bootloaders, like [LinuxBoot][linux-boot] or [u-root][u-root]
 In both cases, the kernel initiates DRTM and reaches the same dedicated entry
 point.  One crucial step is reserving the space for DLME data (specified by
 DEN0113) _after_ the kernel image in preparation for a dynamic launch.  The rest
-is quite simple due to D-CRTM on ARM doing most of the work by itself.
+is quite simple due to D-CRTM on Arm doing most of the work by itself.
 
 The start of a dynamic launch is also the place where DMA protections are
 requested and memory for a normal-world DCE is allocated.  This specific
@@ -276,7 +276,7 @@ covered in the sections below.
 
 ### FIRME
 
-ARM has the [DEN0149 specification][den0149] which includes a secure service
+Arm has the [DEN0149 specification][den0149] which includes a secure service
 that can be used for remote attestation.  Judging by the commits, NVIDIA has a
 service to this effect which gets utilized along with this DRTM.
 
@@ -400,7 +400,7 @@ Paraphrasing replies on the subject of what lands first:
   land first, because it's a blocker for the rest of x86.
 - Jason Gunthorpe ([1](https://youtu.be/OPRciCSsdS4?t=31627),
   [2](https://youtu.be/OPRciCSsdS4?t=31807),
-  [3](https://youtu.be/OPRciCSsdS4?t=31986)): TPM isn't used in current ARM
+  [3](https://youtu.be/OPRciCSsdS4?t=31986)): TPM isn't used in current Arm
   patches.  First add architectural bootloader code for DRTM, add attestation
   subsystem, then TPM can be plugged in in parallel with hardening.
 
@@ -408,7 +408,7 @@ Other topics:
 
 - TPM locality and using DRTM PCRs for sealing.
   [1](https://youtu.be/OPRciCSsdS4?t=31652)
-- ARM Specification.  It is good for Linux, but could be improved.
+- Arm specification.  It is good for Linux, but could be improved.
   [1](https://youtu.be/OPRciCSsdS4?t=31851)
 - GRUB and DRTM launch process. [1](https://youtu.be/OPRciCSsdS4?t=31999)
 - Demand for DRTM, DRTM vs. SRTM, tboot in Linux.
