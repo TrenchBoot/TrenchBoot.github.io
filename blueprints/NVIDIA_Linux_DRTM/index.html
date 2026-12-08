@@ -1,0 +1,2650 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+        <meta name="author" content="TrenchBoot Developers">
+      
+      
+        <link rel="canonical" href="https://trenchboot.org/blueprints/NVIDIA_Linux_DRTM/">
+      
+      
+        <link rel="prev" href="../Qualcomm_DRTM/">
+      
+      
+        <link rel="next" href="../../references/">
+      
+      
+      <link rel="icon" href="../../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.32">
+    
+    
+      
+        <title>Arm DRTM for Linux by NVIDIA - TrenchBoot</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.3cba04c6.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Source Sans Pro";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/style.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="grey" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#arm-drtm-for-linux-by-nvidia" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="TrenchBoot" class="md-header__button md-logo" aria-label="TrenchBoot" data-md-component="logo">
+      
+  <img src="../../img/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            TrenchBoot
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Arm DRTM for Linux by NVIDIA
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/TrenchBoot/trenchboot-issues" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TrenchBoot Issues
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../events/" class="md-tabs__link">
+          
+  
+    
+  
+  Events and publications
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../specifications/" class="md-tabs__link">
+          
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../user-docs/" class="md-tabs__link">
+          
+  
+    
+  
+  Documentation
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../steering-committee/" class="md-tabs__link">
+          
+  
+    
+  
+  Steering Committee
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../FAQ/" class="md-tabs__link">
+        
+  
+    
+  
+  TrenchBoot FAQ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../community/" class="md-tabs__link">
+        
+  
+    
+  
+  Community
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="TrenchBoot" class="md-nav__button md-logo" aria-label="TrenchBoot" data-md-component="logo">
+      
+  <img src="../../img/logo.svg" alt="logo">
+
+    </a>
+    TrenchBoot
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/TrenchBoot/trenchboot-issues" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"/></svg>
+  </div>
+  <div class="md-source__repository">
+    TrenchBoot Issues
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Events and publications
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Events and publications
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Conferences
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../upcoming_events/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Upcoming Events
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../publications/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Publications
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../specifications/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Specifications
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Specifications
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../specifications/Secure_Launch/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Secure Launch Specification
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Documentation
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Documentation
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../user-docs/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Getting started
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            Getting started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-docs/requirements/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    TrenchBoot hardware requirements
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-docs/QUICKSTART/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Linux Quick Start Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-docs/install_aem/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Installing TrenchBoot AEM in Qubes OS
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-docs/build_grub/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Building and installing GRUB
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-docs/build_linux/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Building and installing Linux
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-docs/troubleshooting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Troubleshooting
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-docs/test_matrix/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hardware test matrix
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../user-docs/openqa/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    TrenchBoot OpenQA user guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../dev-docs/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    For developers
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            For developers
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev-docs/CONTRIBUTING/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Contributing to TrenchBoot
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev-docs/code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Code Repositories
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev-docs/Late_Launch_Overview/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introduction to Late Launch
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev-docs/DevelopersGuide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Developers Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev-docs/qubesos-packages-infra/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    QubesOS packages infrastructure
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dev-docs/qubesos-packages-sync/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Syncing with QubesOS patches
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../theory/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Theory
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            Theory
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../theory/UseCases/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    TrenchBoot Use Cases
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../theory/Architecture/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    General Architecture
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../theory/Glossary/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Glossary
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Blueprints
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            Blueprints
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SLRT/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Secure Launch Resource Table
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../TXT_Grub_Late_Launch/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    TXT Grub Late Launcher
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AMD_Grub_Late_Launch/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AMD Grub Late Launcher
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AMD_Secure_Kernel_Loader/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AMD Secure Kernel Loader
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Linux_Late_Launch/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Linux Late Launch Kernel
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Xen_Late_Launch/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Xen Late Launch Hypervisor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Measured_Secure_Boot/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Measured Secure Boot
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../AMD_coreboot_DRTM_payload/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PoC: coreboot with payload started through DRTM (AMD)
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DRTM_On_ARM/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    DRTM on ARM
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Qualcomm_DRTM/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Qualcomm DRTM
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Arm DRTM for Linux by NVIDIA
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Arm DRTM for Linux by NVIDIA
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-drtm-patches" class="md-nav__link">
+    <span class="md-ellipsis">
+      The DRTM patches
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drtm-operation" class="md-nav__link">
+    <span class="md-ellipsis">
+      DRTM operation
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DRTM operation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-drtm-is-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      How DRTM is started
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#drtm-entry-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      DRTM entry point
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#drtm-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      DRTM handling
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#firme" class="md-nav__link">
+    <span class="md-ellipsis">
+      FIRME
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hardening" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hardening
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#whats-missing-from-den0113" class="md-nav__link">
+    <span class="md-ellipsis">
+      What's missing from DEN0113
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limitations
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparison-with-trenchboot" class="md-nav__link">
+    <span class="md-ellipsis">
+      Comparison with TrenchBoot
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      References
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="References">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#discussion-and-presentation-at-lpc-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      Discussion and presentation at LPC 2026
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../references/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    References
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            References
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/AMD64-Architecture-Programmers-Manual_Volume-2_Ch15.27_rev3.29.pdf" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    AMD64 Architecture Programmers Manual Volume 2 Ch15.27
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/intel-txt-preliminary-architecture.pdf" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Intel TXT Preliminary Architecture Specification
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/intel-txt-software-development-guide.pdf" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Intel TXT Software Development Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../steering-committee/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Steering Committee
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            Steering Committee
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steering-committee/Community-Meeting-June17-2021/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Community Meeting June 17 2021
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../FAQ/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    TrenchBoot FAQ
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../community/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Community
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-drtm-patches" class="md-nav__link">
+    <span class="md-ellipsis">
+      The DRTM patches
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drtm-operation" class="md-nav__link">
+    <span class="md-ellipsis">
+      DRTM operation
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="DRTM operation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-drtm-is-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      How DRTM is started
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#drtm-entry-point" class="md-nav__link">
+    <span class="md-ellipsis">
+      DRTM entry point
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#drtm-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      DRTM handling
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#firme" class="md-nav__link">
+    <span class="md-ellipsis">
+      FIRME
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hardening" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hardening
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#whats-missing-from-den0113" class="md-nav__link">
+    <span class="md-ellipsis">
+      What's missing from DEN0113
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limitations
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comparison-with-trenchboot" class="md-nav__link">
+    <span class="md-ellipsis">
+      Comparison with TrenchBoot
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      References
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="References">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#discussion-and-presentation-at-lpc-2026" class="md-nav__link">
+    <span class="md-ellipsis">
+      Discussion and presentation at LPC 2026
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="arm-drtm-for-linux-by-nvidia">Arm DRTM for Linux by NVIDIA<a class="headerlink" href="#arm-drtm-for-linux-by-nvidia" title="Permanent link">&para;</a></h1>
+<p>This page provides an overview of the first public Linux-side implementation of
+<a href="https://developer.arm.com/documentation/den0113/f">Arm DEN0113 ("DRTM Architecture for Arm")</a> in the context of
+TrenchBoot and its applicability on Arm.  Even though the first implementation
+is quite recent, it no longer looks like the only one.  See below for links to
+the second set of patches (also from NVIDIA), but with a smaller scope as of
+now.</p>
+<p>See <a href="../DRTM_On_ARM/">DRTM on Arm</a> for a more generic discussion on the topic and
+<a href="../Qualcomm_DRTM/">Qualcomm DRTM</a> for a look at an earlier proprietary
+implementation of DRTM on Arm.</p>
+<h2 id="the-drtm-patches">The DRTM patches<a class="headerlink" href="#the-drtm-patches" title="Permanent link">&para;</a></h2>
+<p>The specific changes discussed here come from the <a href="https://github.com/NVIDIA/NV-Kernels/commits/BMSAI-7.0/">BMSAI-7.0 branch of
+NV-Kernels</a>, which is NVIDIA's downstream Linux kernel.
+As of 2026-09-30 (unchanged as of 2026-12-07), the branch consists of 88
+commits in <a href="https://github.com/NVIDIA/NV-Kernels/compare/837b23f044def834f8a960451844925862f6788e...14816c792439188879218fe3faaa80e7d26e0a64">this range of revisions</a>.</p>
+<p>BMSAI appears to stand for "Bare Metal Secure AI", a mode named in the release
+notes of NVIDIA's <a href="https://github.com/NVIDIA/gpu-admin-tools/releases">gpu-admin-tools</a>.  The <code>SAUCE:</code> prefix in
+commit subjects follows the Ubuntu kernel convention for patches carried out of
+tree, i.e., not (yet) accepted upstream.</p>
+<p>For completeness, and in case BMSAI changes are updated or stop
+being available in this form, here is the <code>git log</code> of the patches (the hashes
+could be used to recover the changes from GitHub most of the time):</p>
+<details><summary>`git log` of the commits (newest to oldest)</summary>
+
+<div class="highlight"><pre><span></span><code>* 14816c792439 2026-09-23  NVIDIA: SAUCE: arm64: leave secure interrupts enabled during slaunch (BMSAI-7.0) &lt;by Seth Forshee&gt;
+* 1018bf70bf8f 2026-09-21  NVIDIA: SAUCE: [Config] arm64: re-enable memory hotplug &lt;by Seth Forshee&gt;
+* 2ac1c96c5bd6 2026-06-29  iommu/tegra241-cmdqv: Fix CMD_SYNC use-after-free on teardown &lt;by Shameer Kolothum&gt;
+* 3d587f1e6310 2026-06-29  iommu/arm-smmu-v3: Manage teardown with devm &lt;by Shameer Kolothum&gt;
+* ece855cfec3b 2026-09-17  NVIDIA: SAUCE: iommu/arm-smmu-v3: translate AST1150 devices under DMA isolation &lt;by Raghupathy Krishnamurthy&gt;
+* 2b959af2642f 2026-09-17  NVIDIA: SAUCE: arm64: drtm: follow kernel ACPI table selection when measuring &lt;by Seth Forshee&gt;
+* e908b6bcbceb 2026-09-17  NVIDIA: SAUCE: arm64: drtm: require an ACPI 2.0 RSDP &lt;by Seth Forshee&gt;
+* 105090234342 2026-09-17  NVIDIA: SAUCE: arm64: drtm: use ACPI table definitions &lt;by Seth Forshee&gt;
+* 66d659bdb069 2026-09-17  NVIDIA: SAUCE: arm64: drtm: require ACPI support &lt;by Seth Forshee&gt;
+* 7076a27ca1f3 2026-09-17  NVIDIA: SAUCE: ACPI: move FADT address selection policy to a helper &lt;by Seth Forshee&gt;
+* ca5073fff05c 2026-09-15  NVIDIA: SAUCE: arm64: drtm: validate address map bounds &lt;by Seth Forshee&gt;
+* d7d0b9662759 2026-09-15  NVIDIA: SAUCE: arm64: drtm: disable the AML Load opcode &lt;by Seth Forshee&gt;
+* 4aa56458a42f 2026-09-15  NVIDIA: SAUCE: ACPI: support disabling the AML Load opcode &lt;by Seth Forshee&gt;
+* e260293b9ebb 2026-09-15  NVIDIA: SAUCE: arm64: drtm: validate translated EFI config table &lt;by Seth Forshee&gt;
+* ec78021f6ec7 2026-09-15  NVIDIA: SAUCE: efi: factor out memory map address translation &lt;by Seth Forshee&gt;
+* 3aa1c14bcd87 2026-09-14  NVIDIA: SAUCE: arm64: drtm: size event log for measured events &lt;by Seth Forshee&gt;
+* b47c345ece5a 2026-09-11  NVIDIA: SAUCE: arm64: drtm: validate SMBIOS structure tables &lt;by Seth Forshee&gt;
+* bdd991e927ea 2026-09-11  NVIDIA: SAUCE: firmware: dmi: add helpers SMBIOS entry point decoding &lt;by Seth Forshee&gt;
+* d216e55c8b0e 2026-09-11  NVIDIA: SAUCE: arm64: drtm: reject Xen EFI parameters &lt;by Seth Forshee&gt;
+* 6e2efe24fb8c 2026-09-11  NVIDIA: SAUCE: arm64: drtm: improve EFI FDT parameter validation &lt;by Seth Forshee&gt;
+* bf51f77f11bd 2026-09-09  NVIDIA: SAUCE: arm64: drtm: wait for initramfs before unprotecting memory &lt;by Seth Forshee&gt;
+* dadce2322eb2 2026-09-09  NVIDIA: SAUCE: arm64: drtm: require DMA isolation &lt;by Seth Forshee&gt;
+* 921d8b5809c7 2026-09-09  NVIDIA: SAUCE: iommu/arm-smmu-v3: keep RMR streams blocked under DMA isolation &lt;by Seth Forshee&gt;
+* 127567190fe3 2026-09-09  NVIDIA: SAUCE: iommu: support validation of strict DMA isolation &lt;by Seth Forshee&gt;
+* 71aac8407949 2026-09-09  NVIDIA: SAUCE: iommu: support strict DMA isolation for DRTM &lt;by Seth Forshee&gt;
+* 57fdbad7f064 2026-09-08  NVIDIA: SAUCE: arm64: drtm: validate EFI RNG seed table &lt;by Seth Forshee&gt;
+* 26b0a4bd3a4b 2026-09-09  NVIDIA: SAUCE: efi: add a constant for the maximum random seed size &lt;by Seth Forshee&gt;
+* d127287f7fd7 2026-09-02  NVIDIA: SAUCE: nvidia-firme: remove BMDR submission interface &lt;by Raghupathy Krishnamurthy&gt;
+* 05b319c77615 2026-09-02  NVIDIA: SAUCE: arm64: use NVIDIA SiP IDs for Grace FIRME &lt;by Raghupathy Krishnamurthy&gt;
+* 1717c2fbc8ef 2026-09-01  NVIDIA: SAUCE: arm64: drtm: attest KASLR seed provenance &lt;by Seth Forshee&gt;
+* 635622073b90 2026-09-01  NVIDIA: SAUCE: arm64: drtm: prefer a trusted KASLR seed &lt;by Seth Forshee&gt;
+* b689852d0332 2026-08-31  NVIDIA: SAUCE: nvidia-firme: expose extension inputs as write-only &lt;by Raghupathy Krishnamurthy&gt;
+* a424dc1b15a9 2026-08-30  NVIDIA: SAUCE: arm64: drtm: validate initrd as a byte extent &lt;by Raghupathy Krishnamurthy&gt;
+* 0516479a8fe6 2026-08-30  NVIDIA: SAUCE: arm64: drtm: measure the loaded image from _stext &lt;by Raghupathy Krishnamurthy&gt;
+* a2c3de49f5a4 2026-08-30  NVIDIA: SAUCE: arm64: drtm: extend DLME measurements through FIRME &lt;by Raghupathy Krishnamurthy&gt;
+* 262eae540295 2026-08-27  NVIDIA: SAUCE: arm64: drtm: add configurable failure policy &lt;by Seth Forshee&gt;
+* ae9e72e714cd 2026-08-27  NVIDIA: SAUCE: arm64: drtm: use little-endian for kexec &lt;by Seth Forshee&gt;
+* 82ad39ed9a00 2026-08-27  NVIDIA: SAUCE: arm64: drtm: reserve DTB handoff slot for kexec &lt;by Seth Forshee&gt;
+* d2687951be6c 2026-08-27  NVIDIA: SAUCE: arm64: drtm: reject unsupported Normal-world DCE &lt;by Seth Forshee&gt;
+* e103c523a370 2026-08-04  NVIDIA: SAUCE: arm64: relocate_kernel: invoke DRTM SMC handoff in relocate_new_kernel &lt;by Dan Holmes-Mitra&gt;
+* 8c4716ef78c3 2026-08-04  NVIDIA: SAUCE: arm64: kexec_file: add DRTM Secure Launch discovery and SMC prep &lt;by Dan Holmes-Mitra&gt;
+* 572cc0204964 2026-08-04  NVIDIA: SAUCE: arm64: drtm: advertise DRTM capability and sl_entry offset &lt;by Dan Holmes-Mitra&gt;
+* 6d958836bbc6 2026-08-04  NVIDIA: SAUCE: irqchip/gic-v3-its: implement syscore shutdown callback &lt;by Dan Holmes-Mitra&gt;
+* a3fcf4426171 2026-08-25  NVIDIA: SAUCE: arm64: drtm: canonicalize the final DLME image before remapping &lt;by Raghupathy Krishnamurthy&gt;
+* 4efc22c5d1fa 2026-08-25  NVIDIA: SAUCE: arm64: drtm: don't pass EFI framebuffer information to the DLME &lt;by Seth Forshee&gt;
+* 9fe869c70214 2026-07-27  NVIDIA: SAUCE: nvidia-firme: demote debugging messages to pr_debug() &lt;by Seth Forshee&gt;
+* 2faf37151e1a 2026-07-27  NVIDIA: SAUCE: nvidia-firme: use offset correctly with FIRME_ATTEST_PAT_GET &lt;by Seth Forshee&gt;
+* ebf999f2a9fd 2026-07-22  NVIDIA: SAUCE: arm64/efi: provide arch_ima_efi_boot_mode &lt;by Seth Forshee&gt;
+* 486252c997ff 2026-06-23  NVIDIA: SAUCE: [Packaging] arm64: Install uncompressed Image for DRTM (tag: BMSAI-7.0-g486252c997ff) &lt;by Ian May&gt;
+* 6a6d35f2dc9a 2026-07-20  NVIDIA: SAUCE: [Config] arm64: Disable MEMORY_HOTPLUG-dependent configs on arm64 &lt;by Ian May&gt;
+* c4710087de24 2026-06-01  NVIDIA: SAUCE: [Config] arm64: Update annotations for DRTM &lt;by Ian May&gt;
+* 14f0d6866bb9 2026-06-07  NVIDIA: SAUCE: arm64: Add NVIDIA FIRME attestation driver for DRTM baremetal attestation &lt;by Mohamed Sunfeer&gt;
+* f032cd2b0067 2026-07-15  NVIDIA: SAUCE: arm64: drtm: seed kernel-image KASLR from a trusted RNG &lt;by Raghupathy Krishnamurthy&gt;
+* c7159bd246a6 2026-07-15  NVIDIA: SAUCE: arm64: drtm: randomize the linear map from a trusted RNG &lt;by Raghupathy Krishnamurthy&gt;
+* 00899074ad61 2026-07-13  NVIDIA: SAUCE: arm64: drtm: relocate whenever the reservation exceeds the image &lt;by Raghupathy Krishnamurthy&gt;
+* 85d74abe56ae 2026-07-13  NVIDIA: SAUCE: arm64: drtm: probe DRTM_FEATURES only when a launch is requested &lt;by Raghupathy Krishnamurthy&gt;
+* b8d4d77489ef 2026-07-12  NVIDIA: SAUCE: arm64: drtm: reclaim the EFI stub's writable statics after init &lt;by Raghupathy Krishnamurthy&gt;
+* 0cda1c34a86c 2026-07-12  NVIDIA: SAUCE: arm64: drtm: report the DRTM launch decision before ExitBootServices &lt;by Raghupathy Krishnamurthy&gt;
+* 7cc0526596d0 2026-07-12  NVIDIA: SAUCE: arm64: drtm: remove unused slaunch_exit() &lt;by Raghupathy Krishnamurthy&gt;
+* d6341c9643e9 2026-07-12  NVIDIA: SAUCE: arm64: drtm: rename remaining lockdown references to DMA protection &lt;by Raghupathy Krishnamurthy&gt;
+* d4edcf41f494 2026-07-12  NVIDIA: SAUCE: arm64: drtm: force EFI runtime services off on a DRTM launch &lt;by Raghupathy Krishnamurthy&gt;
+* 175bf0566711 2026-07-11  NVIDIA: SAUCE: arm64: drtm: annotate endianness, drop unused drtm_parameters &lt;by Raghupathy Krishnamurthy&gt;
+* 9a0a15bdda99 2026-07-11  NVIDIA: SAUCE: arm64: drtm: reserve a dedicated slot for the DTB-PA handoff &lt;by Raghupathy Krishnamurthy&gt;
+* aabd3d6e1bd2 2026-07-11  NVIDIA: SAUCE: arm64: drtm: address review feedback (naming, logging, style) &lt;by Raghupathy Krishnamurthy&gt;
+* f5ccc1a58a69 2026-07-10  NVIDIA: SAUCE: arm64: drtm: require ACPI mode after a Secure Launch &lt;by Raghupathy Krishnamurthy&gt;
+* 1baf8260e0a3 2026-07-09  NVIDIA: SAUCE: arm64: drtm: fail closed if the DLME data header cannot be mapped &lt;by Raghupathy Krishnamurthy&gt;
+* f0d7014b51b5 2026-07-01  NVIDIA: SAUCE: arm64: drtm: request Secure-interrupt disable across the launch &lt;by Raghupathy Krishnamurthy&gt;
+* 0c399ab16817 2026-06-16  NVIDIA: SAUCE: arm64: drtm: add overlap fault-injection self-test &lt;by Raghupathy Krishnamurthy&gt;
+* 766942067b49 2026-06-16  NVIDIA: SAUCE: arm64: drtm: refuse ACPI device-map of protected RAM &lt;by Raghupathy Krishnamurthy&gt;
+* d55af809d474 2026-06-13  NVIDIA: SAUCE: arm64: drtm: Kernel-side event log buffer redesign &lt;by Raghupathy Krishnamurthy&gt;
+* 347307bfea70 2026-06-13  NVIDIA: SAUCE: arm64: drtm: Add SHA-384 support for production DCE firmware &lt;by Raghupathy Krishnamurthy&gt;
+* cb885cf3dd64 2026-06-12  NVIDIA: SAUCE: arm64: drtm: Validate untrusted inputs before kernel boot consumes them &lt;by Raghupathy Krishnamurthy&gt;
+* a13b53490490 2026-06-12  NVIDIA: SAUCE: arm64: drtm: Validate (not measure) UEFI SRTM TPM event log &lt;by Raghupathy Krishnamurthy&gt;
+* 37b610ed2199 2026-06-12  NVIDIA: SAUCE: arm64: drtm: Measure kernel command line into DRTM event log &lt;by Raghupathy Krishnamurthy&gt;
+* ff1cfe835a50 2026-06-12  NVIDIA: SAUCE: arm64: drtm: Scrub PE/COFF ImageBase field pre-DRTM launch &lt;by Raghupathy Krishnamurthy&gt;
+* 479155d3aeb9 2026-06-12  NVIDIA: SAUCE: arm64: drtm: Move EFI-stub writable statics past _edata &lt;by Raghupathy Krishnamurthy&gt;
+* 80577944465c 2026-06-12  NVIDIA: SAUCE: arm64: drtm: Allow SECURE_LAUNCH with EFI_ZBOOT &lt;by Raghupathy Krishnamurthy&gt;
+* c9de96a373e3 2026-06-12  NVIDIA: SAUCE: arm64: drtm: Enable SECURE_LAUNCH by default and fix zboot link &lt;by Raghupathy Krishnamurthy&gt;
+* 5617cafbdfc3 2026-06-12  NVIDIA: SAUCE: arm64: drtm: Add CONFIG_ARM64_SECURE_LAUNCH Kconfig option &lt;by Raghupathy Krishnamurthy&gt;
+* fc295600c1e4 2026-06-12  NVIDIA: SAUCE: arm64: drtm: Self-test, fault-injection harness, slaunch_exit &lt;by Raghupathy Krishnamurthy&gt;
+* db01132af3b1 2026-06-12  NVIDIA: SAUCE: arm64: drtm: Initrd measurement &lt;by Raghupathy Krishnamurthy&gt;
+* a3882c070c9c 2026-06-12  NVIDIA: SAUCE: arm64: drtm: DRTM event log extension (DLME-side TCG_PCR_EVENT2) &lt;by Raghupathy Krishnamurthy&gt;
+* ca53494e5682 2026-06-12  NVIDIA: SAUCE: arm64: drtm: ACPI table measurement and hash-algo verification &lt;by Raghupathy Krishnamurthy&gt;
+* f19064eb226c 2026-06-12  NVIDIA: SAUCE: arm64: drtm: Raw EFI table validation (System Table, mmap) &lt;by Raghupathy Krishnamurthy&gt;
+* 1f3570c0497b 2026-06-12  NVIDIA: SAUCE: arm64: drtm: slaunch_setup, EFI runtime disable, full-lockdown assertion &lt;by Raghupathy Krishnamurthy&gt;
+* 6dc25fc15462 2026-06-12  NVIDIA: SAUCE: arm64: drtm: Address-map validation and DTB validation (early init) &lt;by Raghupathy Krishnamurthy&gt;
+* 07a4df620131 2026-06-12  NVIDIA: SAUCE: efi/libstub: arm64: Trigger DRTM Secure Launch from EFI stub &lt;by Raghupathy Krishnamurthy&gt;
+* 7a4e9223d228 2026-06-12  NVIDIA: SAUCE: arm64: drtm: Add DRTM definitions and DLME entry stub &lt;by Raghupathy Krishnamurthy&gt;
+</code></pre></div>
+
+</details>
+
+<p>And here is the set of files modified by those commits to give an idea of the
+scope of changes:</p>
+<details><summary>`git diff --stat` of the commits</summary>
+
+<div class="highlight"><pre><span></span><code>Documentation/admin-guide/kernel-parameters.txt |    8 +
+Documentation/arch/arm64/booting.rst            |   11 +-
+arch/arm64/Kconfig                              |  108 +++++++++
+arch/arm64/configs/defconfig                    |    6 +
+arch/arm64/include/asm/drtm.h                   |  180 +++++++++++++++
+arch/arm64/include/asm/efi.h                    |    4 +
+arch/arm64/include/asm/image.h                  |    3 +
+arch/arm64/include/asm/kernel-pgtable.h         |    8 +-
+arch/arm64/include/asm/kexec.h                  |    5 +
+arch/arm64/include/asm/sections.h               |    1 +
+arch/arm64/kernel/Makefile                      |    2 +
+arch/arm64/kernel/acpi.c                        |   20 ++
+arch/arm64/kernel/asm-offsets.c                 |    5 +
+arch/arm64/kernel/efi-header.S                  |    7 +-
+arch/arm64/kernel/efi.c                         |    6 +
+arch/arm64/kernel/head.S                        |    2 +-
+arch/arm64/kernel/image-vars.h                  |   20 ++
+arch/arm64/kernel/image.h                       |   18 +-
+arch/arm64/kernel/kexec_image.c                 |  114 ++++++++-
+arch/arm64/kernel/machine_kexec.c               |   50 ++++
+arch/arm64/kernel/pi/kaslr_early.c              |  112 ++++++++-
+arch/arm64/kernel/pi/map_kernel.c               |   19 +-
+arch/arm64/kernel/relocate_kernel.S             |   30 +++
+arch/arm64/kernel/setup.c                       |   21 ++
+arch/arm64/kernel/sl_stub.S                     |   56 +++++
+arch/arm64/kernel/slaunch.c                     | 2497 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+arch/arm64/kernel/slaunch_firme.c               |   46 ++++
+arch/arm64/kernel/vmlinux.lds.S                 |   51 ++++-
+arch/arm64/mm/init.c                            |   54 +++++
+debian.nvidia/config/annotations                |   18 ++
+debian.nvidia/rules.d/arm64.mk                  |    4 +-
+drivers/acpi/acpica/exconfig.c                  |    5 +
+drivers/acpi/acpica/tbfadt.c                    |   20 +-
+drivers/acpi/acpica/tbutils.c                   |   11 +-
+drivers/acpi/tables.c                           |    5 +
+drivers/firmware/dmi_scan.c                     |   62 +++--
+drivers/firmware/efi/efi-init.c                 |   41 ++--
+drivers/firmware/efi/efi.c                      |    7 +-
+drivers/firmware/efi/libstub/Makefile           |    3 +-
+drivers/firmware/efi/libstub/arm64-slaunch.c    |  278 ++++++++++++++++++++++
+drivers/firmware/efi/libstub/arm64-stub.c       |   45 +++-
+drivers/firmware/efi/libstub/efi-stub-entry.c   |   14 ++
+drivers/firmware/efi/libstub/efistub.h          |   10 +
+drivers/firmware/efi/libstub/fdt.c              |   26 +++
+drivers/firmware/efi/libstub/kaslr.c            |    9 +-
+drivers/firmware/efi/libstub/zboot.lds          |   10 +
+drivers/firmware/efi/memmap.c                   |   24 ++
+drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c     |   72 ++++--
+drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.h     |    1 +
+drivers/iommu/arm/arm-smmu-v3/tegra241-cmdqv.c  |   15 +-
+drivers/iommu/dma-iommu.c                       |    3 +
+drivers/iommu/iommu.c                           |  103 ++++++++-
+drivers/irqchip/irq-gic-v3-its.c                |    6 +
+drivers/virt/coco/Kconfig                       |    2 +
+drivers/virt/coco/Makefile                      |    1 +
+drivers/virt/coco/nvidia-firme/Kconfig          |   16 ++
+drivers/virt/coco/nvidia-firme/Makefile         |    2 +
+drivers/virt/coco/nvidia-firme/nvidia-firme.c   |  361 +++++++++++++++++++++++++++++
+include/acpi/acpixf.h                           |   11 +
+include/linux/acpi.h                            |    2 +
+include/linux/dmi.h                             |   20 ++
+include/linux/efi.h                             |    6 +
+include/linux/iommu.h                           |   17 ++
+63 files changed, 4571 insertions(+), 123 deletions(-)
+</code></pre></div>
+
+</details>
+
+<hr />
+<p>NVIDIA also has a second, independent set of Arm DRTM patches by Jason
+Gunthorpe, posted upstream (<a href="https://lwn.net/Articles/1096800/">LWN</a>, <a href="https://www.mail-archive.com/linux-doc@vger.kernel.org/msg49395.html">v2</a>, <a href="https://github.com/jgunthorpe/linux/commits/arm64_drtm">GitHub</a>).  This page was
+originally written against v2; <a href="https://www.mail-archive.com/linux-integrity@vger.kernel.org/msg06924.html">v3</a> was posted afterwards, on 2026-11-20.
+The rest of this paragraph reflects v3.  It supports compressed EFI images and
+is marked experimental.  Its cover letter argues that Arm DRTM should launch
+directly from the EFI stub rather than through GRUB, as TrenchBoot does on x86.
+As of 2026-12-07, it covers less than BMSAI (no command-line, ACPI or initrd
+measurement yet).</p>
+<h2 id="drtm-operation">DRTM operation<a class="headerlink" href="#drtm-operation" title="Permanent link">&para;</a></h2>
+<h3 id="how-drtm-is-started">How DRTM is started<a class="headerlink" href="#how-drtm-is-started" title="Permanent link">&para;</a></h3>
+<p>The implementation is largely self-contained, with the DRTM sequence starting
+and ending in the kernel.  The early patches implement the launch between the
+EFI stub and the kernel of the same EFI image.  Later patches add the ability
+to <code>kexec</code> into a DRTM-capable kernel, in which case one kernel launches
+another.</p>
+<p>The EFI stub approach doesn't need a bootloader, but it needs kernel parameters
+to somehow include <code>drtm=on</code> (configured at build time or passed at run time),
+which is a typical bootloader's duty.  The <code>kexec</code> approach is meant to fit
+into Linux-based bootloaders, like <a href="https://www.linuxboot.org/">LinuxBoot</a> or <a href="https://u-root.org/">u-root</a>
+(mentioned in commit <code>572cc0204964db645859b6f442627ebf9944e70c</code>).</p>
+<p>In both cases, the kernel initiates DRTM and reaches the same dedicated entry
+point.  One crucial step is reserving the space for DLME data (specified by
+DEN0113) <em>after</em> the kernel image in preparation for a dynamic launch.  The rest
+is quite simple due to D-CRTM on Arm doing most of the work by itself.</p>
+<p>The start of a dynamic launch is also the place where DMA protections are
+requested and memory for a normal-world DCE is allocated.  This specific
+implementation only ever requests complete DMA protection (i.e., all physical
+memory) and fails if a normal-world DCE is detected.</p>
+<h3 id="drtm-entry-point">DRTM entry point<a class="headerlink" href="#drtm-entry-point" title="Permanent link">&para;</a></h3>
+<p>Works about the same as in TrenchBoot: do minimally necessary bookkeeping and
+continue the boot process as normal.  Various DRTM-specific handling is spread
+out along the boot process at appropriate places.</p>
+<p>The only data passed from the DCE-preamble (EFI stub or <code>kexec</code> code) is an
+8-byte DTB pointer, which actually gets an entire memory page to avoid clashing
+with the kernel data in any way.</p>
+<h3 id="drtm-handling">DRTM handling<a class="headerlink" href="#drtm-handling" title="Permanent link">&para;</a></h3>
+<p>Most of the processing happens here:</p>
+<ol>
+<li>Parsing of DLME data passed in by D-CRTM.</li>
+<li>Validation of all inputs (command-line, EFI, ACPI, DTB, etc.) against the
+   memory map.</li>
+<li>Hardening configuration (e.g., releasing protections later in the boot).</li>
+<li>Taking measurements of untrusted inputs.</li>
+<li>Waiting until proper memory protections are established and removing those
+   imposed by D-CRTM.</li>
+</ol>
+<p>There is too much in here to cover in much detail, but some of these topics are
+covered in the sections below.</p>
+<h3 id="firme">FIRME<a class="headerlink" href="#firme" title="Permanent link">&para;</a></h3>
+<p>Arm has the <a href="https://support.arm.com/documentation/den0149/latest/">DEN0149 specification</a> which includes a secure service
+that can be used for remote attestation.  Judging by the commits, NVIDIA has a
+service to this effect which gets utilized along with this DRTM.</p>
+<p>In particular, it acts as an alternative to a TPM, with its own equivalent of
+PCRs and a way to extend them.  While DEN0113 talks about extending PCRs,
+none are extended by these patches.  Instead, as Linux takes measurements of the
+data, it sends digests to FIRME.  Then it appends those measurements to an event
+log in TCG2 format and publishes the log to user-space via <code>securityfs</code>.
+That may work for taking a look at measurements, but won't allow reproducing
+the state of PCRs, since the kernel's measurements never reach the TPM.</p>
+<p>As of v2.16.0, upstream <a href="https://github.com/ARM-software/arm-trusted-firmware/">TF-A</a> provides no fTPM, its DRTM implementation
+never extends TPM PCRs (it only records measurements in an event log passed to
+the DLME), and CLOSE_LOCALITY is unsupported.  So with upstream TF-A, neither
+firmware nor kernel measurements reach a TPM; whether NVIDIA's firmware differs
+is unknown.</p>
+<h3 id="hardening">Hardening<a class="headerlink" href="#hardening" title="Permanent link">&para;</a></h3>
+<p>This is the more interesting part of the patches.  Quite a lot of care has been
+taken to shield a kernel running under DRTM from the influence of devices
+outside of its control.  This includes not just effects from something happening
+in parallel, but also the processing of the untrusted data the kernel has to
+handle as part of the boot process.</p>
+<p>Here's an incomplete list:</p>
+<ul>
+<li>EFI runtime gets disabled.</li>
+<li>DTB, initrd, ACPI and EFI tables are validated and measured.</li>
+<li>A more secure source of randomness is picked.</li>
+<li>DMA configuration is forced into a more restrictive mode for the duration of
+  the boot.</li>
+<li>ACPI's <code>Load</code> operator is disabled to not introduce new tables after the
+  dynamic launch.</li>
+</ul>
+<h3 id="whats-missing-from-den0113">What's missing from DEN0113<a class="headerlink" href="#whats-missing-from-den0113" title="Permanent link">&para;</a></h3>
+<p>The largest missing bit is DLME measurements not reaching TPM.</p>
+<p>Normal-world DCE is explicitly unsupported at this point.</p>
+<p>Only a small subset of DRTM errors is declared (-1, -2, -3,
+-5; no <code>NOT_FOUND</code>, which is -4).</p>
+<p>Only complete DMA protection is supported by the DCE-preamble side.  The DLME
+side, after verifying that there is only one range, carries on parsing the
+ranges with no assumptions on their number, kind, or order.  DEN0113 requires
+the ranges to be sorted, coalesced and non-intersecting; the DLME side does not
+rely on that.</p>
+<h3 id="limitations">Limitations<a class="headerlink" href="#limitations" title="Permanent link">&para;</a></h3>
+<p>Not compatible with compressed UEFI image (<code>CONFIG_EFI_ZBOOT</code>).</p>
+<p>The changes won't start DRTM when run in Xen.  It wouldn't work anyway, just
+stating this explicitly.</p>
+<p>Requires ACPI, which is implied by DEN0113, so more of a dependency.</p>
+<p>A few smaller/optional things are likely missing, but most of what there is to
+support in DLME per DEN0113 looks present.</p>
+<h2 id="comparison-with-trenchboot">Comparison with TrenchBoot<a class="headerlink" href="#comparison-with-trenchboot" title="Permanent link">&para;</a></h2>
+<p>The following table lists some design decisions, but mostly summarizes what's
+been observed at this moment.  Keep in mind that things may change.</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>BMSAI</th>
+<th>TrenchBoot Linux</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Measurement policy</td>
+<td>Fixed and discovered data</td>
+<td>Configurable by DCE-preamble</td>
+</tr>
+<tr>
+<td>Measurement storage</td>
+<td>Memory, FIRME (1)</td>
+<td>Memory, TPM</td>
+</tr>
+<tr>
+<td>securityfs</td>
+<td>slaunch/drtm_event_log</td>
+<td>slaunch/eventlog, slaunch/txt/*</td>
+</tr>
+<tr>
+<td>EFI services</td>
+<td>Disabled</td>
+<td>Available (while they are disabled in Xen)</td>
+</tr>
+<tr>
+<td>Validates DTB</td>
+<td>Yes</td>
+<td>Not applicable on x86</td>
+</tr>
+<tr>
+<td>Validates ACPI</td>
+<td>Yes</td>
+<td>No, only a copy of DMAR comes from TXT</td>
+</tr>
+<tr>
+<td>Validates initrd</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Validates EFI tables</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>AML Load opcode</td>
+<td>Disabled</td>
+<td>Enabled</td>
+</tr>
+<tr>
+<td>Safe RNG seed</td>
+<td>Yes</td>
+<td><code>RDRAND</code> with other sources may be good enough on x86</td>
+</tr>
+<tr>
+<td>DMA constraints</td>
+<td>Enforced</td>
+<td>Recommended to enable during build</td>
+</tr>
+<tr>
+<td>Have builtin tests</td>
+<td>Yes, of two kinds</td>
+<td>No, but some external tests exist</td>
+</tr>
+</tbody>
+</table>
+<p>Footnotes:</p>
+<ol>
+<li>This is optional (configured at build time).  Additionally, the kernel only
+   sends FIRME the measurements it took itself.  Without
+   <code>CONFIG_ARM64_SECURE_LAUNCH_FIRME</code>, the kernel's measurements exist only in
+   the event log.</li>
+</ol>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://bugs.launchpad.net/ubuntu/+source/linux-nvidia/+bug/2161563">https://bugs.launchpad.net/ubuntu/+source/linux-nvidia/+bug/2161563</a><ul>
+<li>pre-builds of BMSAI downstream Linux</li>
+<li>mentions Grace/GB200/GB300</li>
+<li>points at TF-A as trusted firmware</li>
+<li>references <a href="https://lpc.events/event/18/contributions/1814">Secure Launch - DRTM solution on Arm platforms</a>,
+  which covers a different Arm DRTM approach</li>
+</ul>
+</li>
+<li><a href="https://github.com/NVIDIA/NV-Kernels/pull/497">https://github.com/NVIDIA/NV-Kernels/pull/497</a><ul>
+<li>looks like some review of the changes was/is happening here</li>
+</ul>
+</li>
+<li><a href="https://github.com/NVIDIA/edk2-nvidia/tree/main/Silicon/NVIDIA/Server/TH500">https://github.com/NVIDIA/edk2-nvidia/tree/main/Silicon/NVIDIA/Server/TH500</a><ul>
+<li>EDK2 components for TH500</li>
+<li>TH500 and Grace GB300 are mentioned in some commit messages and appear in
+  the changes</li>
+</ul>
+</li>
+</ul>
+<h3 id="discussion-and-presentation-at-lpc-2026">Discussion and presentation at LPC 2026<a class="headerlink" href="#discussion-and-presentation-at-lpc-2026" title="Permanent link">&para;</a></h3>
+<p>Piotr Król's <a href="https://lpc.events/event/20/contributions/2577/">talk on DRTM on Arm</a> (<a href="https://youtu.be/OPRciCSsdS4?t=30955">presentation</a>,
+<a href="https://youtu.be/OPRciCSsdS4?t=31550">discussion</a>) mentions both patch sets from above.  Jason
+Gunthorpe, the author of the one sent upstream, is participating in the
+discussion after the presentation.</p>
+<p>Paraphrasing replies on the subject of what lands first:</p>
+<ul>
+<li>An audience member (<a href="https://youtu.be/OPRciCSsdS4?t=31550">1</a>,
+  <a href="https://youtu.be/OPRciCSsdS4?t=31648">2</a>): TPM refactor patches have to
+  land first, because it's a blocker for the rest of x86.</li>
+<li>Jason Gunthorpe (<a href="https://youtu.be/OPRciCSsdS4?t=31627">1</a>,
+  <a href="https://youtu.be/OPRciCSsdS4?t=31807">2</a>,
+  <a href="https://youtu.be/OPRciCSsdS4?t=31986">3</a>): TPM isn't used in current Arm
+  patches.  First add architectural bootloader code for DRTM, add attestation
+  subsystem, then TPM can be plugged in in parallel with hardening.</li>
+</ul>
+<p>Other topics:</p>
+<ul>
+<li>TPM locality and using DRTM PCRs for sealing.
+  <a href="https://youtu.be/OPRciCSsdS4?t=31652">1</a></li>
+<li>Arm specification.  It is good for Linux, but could be improved.
+  <a href="https://youtu.be/OPRciCSsdS4?t=31851">1</a></li>
+<li>GRUB and DRTM launch process. <a href="https://youtu.be/OPRciCSsdS4?t=31999">1</a></li>
+<li>Demand for DRTM, DRTM vs. SRTM, tboot in Linux.
+  <a href="https://youtu.be/OPRciCSsdS4?t=32206">1</a></li>
+<li>Dependencies on hardware vendor and its blobs.
+  <a href="https://youtu.be/OPRciCSsdS4?t=32297">1</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1-2.1-2M12.5 7v5.2l4 2.4-1 1L11 13V7h1.5M11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2v1.8Z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date">December 7, 2026</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2018 - 2024 TrenchBoot Developers
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/TrenchBoot" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://trenchboot.org" target="_blank" rel="noopener" title="trenchboot.org" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5Z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "header.autohide"], "search": "../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.471ce7a9.min.js"></script>
+      
+    
+  </body>
+</html>
